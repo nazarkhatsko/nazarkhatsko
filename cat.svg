@@ -1,45 +1,182 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="428" height="288" viewBox="0 0 428 288" shape-rendering="crispEdges" role="img" aria-label="A cat reaching for khatsko.me">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250" role="img" aria-label="A cat playing with a ball of yarn">
 <style>
-  .ink { fill: #1f2a24; }
-  .link { fill: #2f5d46; font: 600 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  :root {
+    --cat: #1f2a24; --cat-soft: #34443a; --eye: #f7fbf8; --pupil: #1f2a24;
+    --nose: #e39a94; --inner: #e39a94; --ball: #4a8a68; --yarn: #c6dccd;
+    --shadow: rgba(31, 42, 36, 0.14); --line: rgba(31, 42, 36, 0.18);
+  }
   @media (prefers-color-scheme: dark) {
-    .ink { fill: #e8efe9; }
-    .link { fill: #8fc2a2; }
+    :root {
+      --cat: #e8efe9; --cat-soft: #c9d6cd; --eye: #2f5d46; --pupil: #0e1511;
+      --nose: #e7a8a2; --inner: #e7a8a2; --ball: #8fc2a2; --yarn: #2f5d46;
+      --shadow: rgba(0, 0, 0, 0.35); --line: rgba(232, 239, 233, 0.16);
+    }
   }
-  .paw { animation: reach 5s ease-in-out infinite; }
-  .link { animation: tug 5s ease-in-out infinite; }
-  .lids { opacity: 0; animation: blink 6s step-end infinite; }
-  .tail { transform-origin: 90px 252px; animation: sway 3.2s ease-in-out infinite; }
-  @keyframes reach {
-    0%, 55%, 100% { transform: translate(0, 0); }
-    65% { transform: translate(-3px, -4px); }
-    75% { transform: translate(3px, 1px); }
-    85% { transform: translate(-2px, 0); }
+  .cat, .paw, .tail { fill: var(--cat); }
+  .soft { fill: var(--cat-soft); }
+  .tail-stroke { fill: none; stroke: var(--cat); stroke-width: 15; stroke-linecap: round; }
+  .eye { fill: var(--eye); }
+  .pupil { fill: var(--pupil); }
+  .shine { fill: var(--eye); }
+  .nose { fill: var(--nose); }
+  .inner { fill: var(--inner); }
+  .mouth, .whisker { fill: none; stroke-linecap: round; }
+  .mouth { stroke: var(--eye); stroke-width: 2; }
+  .whisker { stroke: var(--cat-soft); stroke-width: 1.6; opacity: 0.8; }
+  .ground { stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 10; }
+  .shadow { fill: var(--shadow); }
+  .ball { fill: var(--ball); }
+  .yarn { fill: none; stroke: var(--yarn); stroke-width: 2.2; stroke-linecap: round; }
+  .thread { fill: none; stroke: var(--ball); stroke-width: 2.2; stroke-linecap: round; }
+
+  /* One play cycle: swat, the ball rolls away, hops back, wiggle, swat again. */
+  .roll   { animation: roll 4s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .spin   { animation: spin 4s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .hop    { animation: hop 4s ease-in-out infinite; }
+  .bshadow { animation: bshadow 4s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .paw    { transform-origin: 214px 168px; animation: swat 4s ease-in-out infinite; }
+  .head   { transform-origin: 214px 150px; animation: look 4s ease-in-out infinite; }
+  .pupil  { animation: track 4s ease-in-out infinite; }
+  .lids   { transform-origin: 0 124px; transform: scaleY(0); animation: blink 4s ease-in-out infinite; }
+  .body   { transform-origin: 150px 222px; animation: wiggle 4s ease-in-out infinite; }
+  .tail   { transform-origin: 98px 196px; animation: swish 0.9s ease-in-out infinite alternate; }
+  .ear-r  { transform-origin: 236px 100px; animation: twitch 4s ease-in-out infinite; }
+
+  @keyframes roll {
+    0%, 6%   { transform: translateX(0); }
+    40%      { transform: translateX(216px); }
+    50%      { transform: translateX(222px); }
+    86%, 100% { transform: translateX(0); }
   }
-  @keyframes tug {
-    0%, 72%, 100% { transform: translate(0, 0); }
-    78% { transform: translate(-3px, 1px); }
-    86% { transform: translate(-5px, 0); }
-    94% { transform: translate(0, 0); }
+  @keyframes spin {
+    0%, 6%   { transform: rotate(0deg); }
+    50%      { transform: rotate(840deg); }
+    86%, 100% { transform: rotate(0deg); }
+  }
+  @keyframes hop {
+    0%, 6%   { transform: translateY(0); }
+    14%      { transform: translateY(-34px); }
+    22%      { transform: translateY(0); }
+    28%      { transform: translateY(-12px); }
+    34%, 52% { transform: translateY(0); }
+    58%      { transform: translateY(-18px); }
+    64%, 100% { transform: translateY(0); }
+  }
+  @keyframes bshadow {
+    0%, 6%   { transform: translateX(0) scale(1); opacity: 1; }
+    14%      { transform: translateX(55px) scale(.6); opacity: .5; }
+    22%      { transform: translateX(110px) scale(1); opacity: 1; }
+    40%      { transform: translateX(216px) scale(1); }
+    50%      { transform: translateX(222px) scale(1); }
+    58%      { transform: translateX(185px) scale(.7); opacity: .6; }
+    64%      { transform: translateX(150px) scale(1); opacity: 1; }
+    86%, 100% { transform: translateX(0) scale(1); }
+  }
+  @keyframes swat {
+    0%       { transform: rotate(-48deg); }
+    5%       { transform: rotate(14deg); }
+    12%      { transform: rotate(0deg); }
+    78%      { transform: rotate(0deg); }
+    86%      { transform: rotate(-30deg); }
+    90%      { transform: rotate(-24deg); }
+    95%, 100% { transform: rotate(-48deg); }
+  }
+  @keyframes look {
+    0%, 6%   { transform: rotate(0deg); }
+    40%, 50% { transform: rotate(7deg); }
+    86%      { transform: rotate(-3deg); }
+    100%     { transform: rotate(0deg); }
+  }
+  @keyframes track {
+    0%, 6%   { transform: translate(0, 0); }
+    40%, 50% { transform: translate(4px, 1px); }
+    86%, 100% { transform: translate(0, 0); }
   }
   @keyframes blink {
-    0% { opacity: 0; }
-    46% { opacity: 1; }
-    49% { opacity: 0; }
+    0%, 58%, 66%, 100% { transform: scaleY(0); }
+    62% { transform: scaleY(1); }
   }
-  @keyframes sway {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(5deg); }
+  @keyframes wiggle {
+    0%, 70%, 100% { transform: translateX(0) scaleY(1); }
+    74% { transform: translateX(-3px) scaleY(.96); }
+    77% { transform: translateX(3px) scaleY(.95); }
+    80% { transform: translateX(-3px) scaleY(.96); }
+    83% { transform: translateX(3px) scaleY(.95); }
+    90% { transform: translateX(0) scaleY(1.02); }
+  }
+  @keyframes swish {
+    from { transform: rotate(-10deg); }
+    to   { transform: rotate(12deg); }
+  }
+  @keyframes twitch {
+    0%, 30%, 36%, 100% { transform: rotate(0deg); }
+    33% { transform: rotate(10deg); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .paw, .link, .lids, .tail { animation: none; }
+    .roll, .spin, .hop, .bshadow, .paw, .head, .pupil, .lids, .body, .tail, .ear-r { animation: none; }
+    .paw { transform: none; }
   }
 </style>
-<g class="ink">
-  <g class="tail"><rect x="84" y="168" width="6" height="6.6"/><rect x="84" y="174" width="6" height="6.6"/><rect x="84" y="180" width="6" height="6.6"/><rect x="84" y="186" width="6" height="6.6"/><rect x="84" y="192" width="6" height="6.6"/><rect x="84" y="198" width="6" height="6.6"/><rect x="84" y="204" width="6" height="6.6"/><rect x="84" y="210" width="6" height="6.6"/><rect x="84" y="216" width="6" height="6.6"/><rect x="84" y="222" width="6" height="6.6"/></g>
-  <g><rect x="96" y="12" width="12" height="6.6"/><rect x="180" y="12" width="12" height="6.6"/><rect x="96" y="18" width="18" height="6.6"/><rect x="174" y="18" width="18" height="6.6"/><rect x="96" y="24" width="24" height="6.6"/><rect x="168" y="24" width="24" height="6.6"/><rect x="96" y="30" width="30" height="6.6"/><rect x="162" y="30" width="30" height="6.6"/><rect x="96" y="36" width="36" height="6.6"/><rect x="156" y="36" width="36" height="6.6"/><rect x="90" y="42" width="12" height="6.6"/><rect x="114" y="42" width="60" height="6.6"/><rect x="186" y="42" width="12" height="6.6"/><rect x="90" y="48" width="12" height="6.6"/><rect x="120" y="48" width="48" height="6.6"/><rect x="186" y="48" width="12" height="6.6"/><rect x="90" y="54" width="12" height="6.6"/><rect x="120" y="54" width="48" height="6.6"/><rect x="186" y="54" width="12" height="6.6"/><rect x="90" y="60" width="12" height="6.6"/><rect x="108" y="60" width="72" height="6.6"/><rect x="186" y="60" width="12" height="6.6"/><rect x="90" y="66" width="108" height="6.6"/><rect x="90" y="72" width="108" height="6.6"/><rect x="90" y="78" width="24" height="6.6"/><rect x="126" y="78" width="36" height="6.6"/><rect x="174" y="78" width="24" height="6.6"/><rect x="90" y="84" width="18" height="6.6"/><rect x="132" y="84" width="24" height="6.6"/><rect x="180" y="84" width="18" height="6.6"/><rect x="90" y="90" width="18" height="6.6"/><rect x="132" y="90" width="24" height="6.6"/><rect x="180" y="90" width="18" height="6.6"/><rect x="90" y="96" width="24" height="6.6"/><rect x="126" y="96" width="36" height="6.6"/><rect x="174" y="96" width="24" height="6.6"/><rect x="90" y="102" width="108" height="6.6"/><rect x="90" y="108" width="108" height="6.6"/><rect x="90" y="114" width="48" height="6.6"/><rect x="150" y="114" width="48" height="6.6"/><rect x="96" y="120" width="96" height="6.6"/><rect x="96" y="126" width="96" height="6.6"/><rect x="102" y="132" width="84" height="6.6"/><rect x="108" y="138" width="72" height="6.6"/><rect x="102" y="144" width="84" height="6.6"/><rect x="96" y="150" width="96" height="6.6"/><rect x="96" y="156" width="96" height="6.6"/><rect x="36" y="162" width="12" height="6.6"/><rect x="90" y="162" width="108" height="6.6"/><rect x="30" y="168" width="24" height="6.6"/><rect x="90" y="168" width="114" height="6.6"/><rect x="30" y="174" width="24" height="6.6"/><rect x="90" y="174" width="114" height="6.6"/><rect x="30" y="180" width="24" height="6.6"/><rect x="90" y="180" width="96" height="6.6"/><rect x="30" y="186" width="18" height="6.6"/><rect x="90" y="186" width="96" height="6.6"/><rect x="30" y="192" width="18" height="6.6"/><rect x="90" y="192" width="42" height="6.6"/><rect x="138" y="192" width="48" height="6.6"/><rect x="30" y="198" width="18" height="6.6"/><rect x="90" y="198" width="42" height="6.6"/><rect x="138" y="198" width="48" height="6.6"/><rect x="30" y="204" width="18" height="6.6"/><rect x="90" y="204" width="42" height="6.6"/><rect x="138" y="204" width="54" height="6.6"/><rect x="30" y="210" width="24" height="6.6"/><rect x="90" y="210" width="42" height="6.6"/><rect x="138" y="210" width="60" height="6.6"/><rect x="30" y="216" width="24" height="6.6"/><rect x="90" y="216" width="42" height="6.6"/><rect x="138" y="216" width="66" height="6.6"/><rect x="36" y="222" width="18" height="6.6"/><rect x="90" y="222" width="42" height="6.6"/><rect x="138" y="222" width="66" height="6.6"/><rect x="252" y="222" width="18" height="6.6"/><rect x="36" y="228" width="24" height="6.6"/><rect x="90" y="228" width="42" height="6.6"/><rect x="138" y="228" width="60" height="6.6"/><rect x="258" y="228" width="18" height="6.6"/><rect x="42" y="234" width="90" height="6.6"/><rect x="138" y="234" width="54" height="6.6"/><rect x="258" y="234" width="18" height="6.6"/><rect x="42" y="240" width="90" height="6.6"/><rect x="138" y="240" width="54" height="6.6"/><rect x="246" y="240" width="6" height="6.6"/><rect x="258" y="240" width="12" height="6.6"/><rect x="54" y="246" width="78" height="6.6"/><rect x="138" y="246" width="48" height="6.6"/><rect x="66" y="252" width="66" height="6.6"/><rect x="138" y="252" width="36" height="6.6"/><rect x="90" y="258" width="72" height="6.6"/><rect x="96" y="264" width="36" height="6.6"/></g>
-  <g class="lids"><rect x="108" y="78" width="24" height="30"/><rect x="156" y="78" width="24" height="30"/></g>
-  <g class="paw"><rect x="186" y="180" width="24" height="6.6"/><rect x="186" y="186" width="30" height="6.6"/><rect x="186" y="192" width="36" height="6.6"/><rect x="186" y="198" width="42" height="6.6"/><rect x="192" y="204" width="42" height="6.6"/><rect x="198" y="210" width="42" height="6.6"/><rect x="204" y="216" width="42" height="6.6"/><rect x="210" y="222" width="42" height="6.6"/><rect x="222" y="228" width="18" height="6.6"/><rect x="246" y="228" width="6" height="6.6"/><rect x="228" y="234" width="12" height="6.6"/><rect x="246" y="234" width="6" height="6.6"/><rect x="234" y="240" width="6" height="6.6"/></g>
+
+<line class="ground" x1="20" y1="224" x2="540" y2="224"/>
+<ellipse class="shadow" cx="150" cy="224" rx="78" ry="7"/>
+
+<!-- Ball of yarn: shadow, then roll (x) > hop (y) > spin, drawn around its centre. -->
+<g transform="translate(280 224)"><ellipse class="shadow bshadow" cx="0" cy="0" rx="17" ry="4"/></g>
+<g transform="translate(280 206)">
+  <g class="roll"><g class="hop"><g class="spin">
+    <circle class="ball" r="18"/>
+    <path class="yarn" d="M-14 -9 C -4 -16, 8 -14, 15 -6"/>
+    <path class="yarn" d="M-17 2 C -6 -6, 8 -4, 17 4"/>
+    <path class="yarn" d="M-12 12 C -2 6, 8 8, 13 13"/>
+    <path class="yarn" d="M-4 -17 C 4 -6, 4 8, -3 17"/>
+    <path class="thread" d="M14 11 C 22 20, 30 14, 36 20"/>
+  </g></g></g>
 </g>
-<text class="link" x="280" y="245">khatsko.me</text>
+
+<g class="body">
+  <!-- Tail -->
+  <g class="tail"><path class="tail-stroke" d="M100 196 C 58 198, 44 160, 62 128 C 70 114, 84 112, 86 122"/></g>
+
+  <!-- Back leg and body -->
+  <ellipse class="cat" cx="150" cy="182" rx="64" ry="40"/>
+  <ellipse class="soft" cx="116" cy="190" rx="26" ry="26"/>
+  <ellipse class="cat" cx="118" cy="190" rx="24" ry="25"/>
+  <ellipse class="cat" cx="122" cy="218" rx="24" ry="7"/>
+
+  <!-- Far front leg -->
+  <path class="soft" d="M178 186 L 180 216 Q 181 222 190 222 L 200 222 Q 206 220 200 214 L 194 186 Z"/>
+
+  <!-- Head -->
+  <g class="head">
+    <path class="cat" d="M190 112 L 192 70 L 216 96 Z"/>
+    <path class="inner" d="M195 104 L 196 82 L 209 97 Z"/>
+    <g class="ear-r">
+      <path class="cat" d="M222 96 L 248 70 L 246 112 Z"/>
+      <path class="inner" d="M229 97 L 243 82 L 242 104 Z"/>
+    </g>
+    <ellipse class="cat" cx="220" cy="128" rx="40" ry="35"/>
+    <!-- Eyes -->
+    <ellipse class="eye" cx="205" cy="124" rx="9" ry="11"/>
+    <ellipse class="eye" cx="236" cy="124" rx="9" ry="11"/>
+    <ellipse class="pupil" cx="207" cy="125" rx="4.5" ry="7.5"/>
+    <ellipse class="pupil" cx="238" cy="125" rx="4.5" ry="7.5"/>
+    <circle class="shine" cx="203" cy="119" r="2"/>
+    <circle class="shine" cx="234" cy="119" r="2"/>
+    <g class="lids">
+      <ellipse class="cat" cx="205" cy="124" rx="10" ry="12"/>
+      <ellipse class="cat" cx="236" cy="124" rx="10" ry="12"/>
+    </g>
+    <!-- Nose, mouth, whiskers -->
+    <path class="nose" d="M216 138 L 226 138 L 221 144 Z"/>
+    <path class="mouth" d="M221 144 Q 217 150, 212 147 M221 144 Q 225 150, 230 147"/>
+    <path class="whisker" d="M198 142 L 168 136 M198 147 L 170 150 M244 142 L 274 136 M244 147 L 272 150"/>
+  </g>
+
+  <!-- Near front leg: swats the ball -->
+  <g class="paw">
+    <path class="cat" d="M204 166 Q 222 168 226 196 L 230 214 Q 232 222 242 222 L 250 222 Q 258 220 252 212 L 238 196 Q 232 170 216 160 Z"/>
+    <path class="soft" d="M240 216 L 240 221 M246 215 L 246 221" stroke="var(--cat-soft)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </g>
+</g>
 </svg>

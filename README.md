@@ -1,1 +1,1 @@
-<a href="https://khatsko.me"><img src="cat.svg" width="480" alt="A cat reaching for khatsko.me"></a>
+<img src="cat.svg" width="560" alt="A cat playing with a ball of yarn">

@@ -18,15 +18,6 @@
 
 </div>
 
-## 👋 About me
-
-I build backends, decentralized systems and the occasional small app I want to use myself.
-
-- ⚙️ **Backend** — services and APIs in **Go** and **TypeScript / NestJS**
-- 🔗 **Blockchain** — smart contracts in **Solidity** and **Rust**, EVM tooling
-- 🍏 **Apps** — small native **macOS** apps in **Swift**
-- 🤖 **Lately** — tooling for AI coding agents
-
 ## 🛠️ Tech stack
 
 <p align="center">
@@ -34,17 +25,6 @@ I build backends, decentralized systems and the occasional small app I want to u
     <img src="https://skillicons.dev/icons?i=go,ts,nestjs,solidity,rust,swift,python,graphql,astro&theme=dark&perline=9" alt="Go, TypeScript, NestJS, Solidity, Rust, Swift, Python, GraphQL, Astro">
   </a>
 </p>
-
-## 🌱 Featured projects
-
-| Project | What it is | Stack |
-|---|---|---|
-| 📚 [**Slova**](https://github.com/nazarkhatsko/slova.app) | A tiny macOS menu-bar app that turns foreign words you meet into vocabulary you keep | Swift |
-| 🧰 [**gox**](https://github.com/nazarkhatsko/gox) | Batteries for Go's standard library | Go |
-| 🪺 [**nesthers**](https://github.com/nazarkhatsko/nesthers) | ethers.js integration for NestJS | TypeScript |
-| 🪖 [**hardhat-abigen**](https://github.com/nazarkhatsko/hardhat-abigen) | Hardhat plugin that generates ABI files | TypeScript |
-
-<p align="right"><sub>More on <a href="https://khatsko.me">khatsko.me</a> →</sub></p>
 
 ## 📊 GitHub analytics
 

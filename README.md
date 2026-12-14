@@ -7,4 +7,4 @@
 I build backends, smart contracts and the occasional small app I want to use myself.<br>
 Projects, posts and everything in between live on my site.
 
-**[🌿 khatsko.me →](https://khatsko.me)**
+[`$ open khatsko.me`](https://khatsko.me)
